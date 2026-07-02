@@ -1,0 +1,276 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fed6e3 0%, #a8c1ef 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Sistem Perpindahan Layar (Screen) */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* --- STYLE 1: HALAMAN AWAL (KARTU UCAPAN KAMU) --- */
+.container-welcome {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.card-welcome {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid #fff;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.cake {
+    font-size: 5rem;
+    margin-bottom: 10px;
+}
+
+.card-welcome h1 {
+    color: #ff4a75;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4a6fa5;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #555;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ff4a75, #ff7b9f);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 74, 117, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 74, 117, 0.6);
+}
+.btn:active { transform: translateY(1px); }
+
+/* --- STYLE 2: BUKA KADO --- */
+#screen-gift {
+    background: linear-gradient(135deg, #a8c1ef 0%, #fed6e3 100%);
+    cursor: pointer;
+}
+
+.gift-box {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    background-color: #ff4a75;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    animation: bounce 2s infinite;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 26px;
+    height: 100%;
+    background-color: #ffd700;
+    left: 57px;
+}
+.gift-ribbon::before {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 26px;
+    background-color: #ffd700;
+    top: 57px;
+    left: -57px;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 156px;
+    height: 35px;
+    background-color: #ff3362;
+    top: -35px;
+    left: -8px;
+    border-radius: 5px;
+    z-index: 2;
+    transition: transform 0.8s ease, opacity 0.8s;
+}
+.gift-lid::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 100%;
+    background-color: #ffd700;
+    left: 65px;
+}
+
+.click-text {
+    margin-top: 40px;
+    font-size: 1.1rem;
+    color: #4a6fa5;
+    font-weight: bold;
+}
+
+#screen-gift.opened .gift-lid {
+    transform: translateY(-80px) rotate(-15deg);
+    opacity: 0;
+}
+
+/* --- BOX STYLE UNTUK FITUR LANJUTAN --- */
+.card-box {
+    background: white;
+    width: 90%;
+    max-width: 380px;
+    padding: 30px 25px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* --- STYLE 3: PIN --- */
+.pin-display {
+    font-size: 2rem;
+    letter-spacing: 5px;
+    margin: 20px 0;
+    color: #ff4a75;
+    font-weight: bold;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.keypad button {
+    background: #f7f9fc;
+    border: none;
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 600;
+    color: #444;
+    transition: background 0.2s;
+}
+.keypad button:active { background: #e2e8f0; }
+.keypad button:nth-child(10) { grid-column: 2; }
+
+.hint { font-size: 0.85rem; color: #888; }
+
+/* --- STYLE 4: GAME TANGKAP HATI --- */
+.game-card { height: 400px; display: flex; flex-direction: column; }
+.score { font-size: 1.1rem; margin-top: 10px; color: #666; }
+.game-area { position: relative; flex-grow: 1; margin-top: 20px; background: #fff5f7; border-radius: 15px; overflow: hidden; }
+.moving-heart { position: absolute; font-size: 2.5rem; cursor: pointer; user-select: none; animation: pulse 0.8s infinite alternate; }
+
+/* --- STYLE 5: KATA-KATA (WISH) --- */
+.emoji-header { font-size: 3rem; margin-bottom: 10px; }
+.love-title { color: #333; font-size: 1.6rem; margin-bottom: 15px; }
+.typing-container { min-height: 120px; text-align: left; background: #fafafa; padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+#wish-text { color: #555; line-height: 1.6; font-size: 0.95rem; }
+
+/* --- STYLE 6: GALERI FOTO --- */
+.photo-frame { width: 100%; height: 250px; border-radius: 15px; overflow: hidden; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- STYLE 7: DAFTAR MUSIK --- */
+.music-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.music-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 15px; border-radius: 15px; text-align: left; }
+.music-info { display: flex; flex-direction: column; }
+.music-info strong { font-size: 0.95rem; color: #333; }
+.music-info span { font-size: 0.8rem; color: #777; }
+.play-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+
+/* TOMBOL KHUSUS FITUR LANJUTAN */
+.btn-next {
+    background: #ff4a75;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- ANIMASI DEKORASI --- */
+.balloon-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+.balloon { position: absolute; font-size: 3rem; bottom: -100px; animation: flyUp 8s linear infinite; }
+.balloon-1 { left: 5%; animation-delay: 0s; }
+.balloon-2 { left: 30%; animation-delay: 2s; animation-duration: 7s; }
+.balloon-3 { left: 65%; animation-delay: 1s; animation-duration: 9s; }
+.balloon-4 { left: 85%; animation-delay: 4s; }
+
+/* KEYFRAMES ANIMASI */
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+@keyframes flyUp {
+    0% { bottom: -100px; transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(20px); }
+    100% { bottom: 110vh; transform: translateX(-20px); opacity: 0; }
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+    60% { transform: translateY(-6px); }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+.animate-pulse { animation: pulse 1s infinite alternate; }

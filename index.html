@@ -1,0 +1,208 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="screen active" id="screen-welcome">
+        <div class="container-welcome">
+            <div class="balloon-container">
+                <div class="balloon balloon-1">🎈</div>
+                <div class="balloon balloon-2">🎈</div>
+                <div class="balloon balloon-3">🎈</div>
+                <div class="balloon balloon-4">🎈</div>
+            </div>
+
+            <div class="card-welcome">
+                <div class="cake">🎂</div>
+                <h1>Selamat Ulang Tahun!</h1>
+                <p class="name">Najmaa</p>
+                <p class="message">
+                    "Semoga di usiamu yang baru ini, kamu selalu diberikan kesehatan, 
+                    kebahagiaan, dan kemudahan dalam mengejar semua impianmu. 
+                    Terima kasih sudah menjadi orang yang luar biasa!"
+                </p>
+                <button class="btn" onclick="goToGift()">Klik Kejutan ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-gift" onclick="openGift()">
+        <div class="gift-box">
+            <div class="gift-lid"></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-body"></div>
+        </div>
+        <p class="click-text animate-pulse">Sentuh kadonya untuk membuka... 🎁</p>
+    </div>
+
+    <div class="screen" id="screen-pin">
+        <div class="card-box">
+            <h2>Enter PIN 💖</h2>
+            <div class="pin-display" id="pin-display">------</div>
+            <div class="keypad">
+                <button onclick="pressKey(1)">1</button>
+                <button onclick="pressKey(2)">2</button>
+                <button onclick="pressKey(3)">3</button>
+                <button onclick="pressKey(4)">4</button>
+                <button onclick="pressKey(5)">5</button>
+                <button onclick="pressKey(6)">6</button>
+                <button onclick="pressKey(7)">7</button>
+                <button onclick="pressKey(8)">8</button>
+                <button onclick="pressKey(9)">9</button>
+                <button onclick="pressKey(0)">0</button>
+            </div>
+            <p class="hint">Petunjuk: Tanggal lahir kamu</p>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-game">
+        <div class="card-box game-card">
+            <h2>Catch 5 Hearts 💕</h2>
+            <div class="score">Score: <span id="score-val">0</span> / 5</div>
+            <div class="game-area" id="game-area"></div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-wish">
+        <div class="card-box">
+            <div class="emoji-header">💖</div>
+            <h1 class="love-title">Happy Birthday</h1>
+            <div class="typing-container">
+                <p id="wish-text"></p>
+            </div>
+            <button class="btn-next" onclick="nextScreen('screen-memory')">Next 👉</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-memory">
+        <div class="card-box">
+            <h2 class="title-memory">who? 🤷‍♀️✨</h2>
+            <div class="photo-frame">
+                <img id="memory-img" src="/ultah/file_000000007968720b89de581ac38a401f.jpg"
+                alt="Memori Kita">
+            </div>
+            <button class="btn-next" onclick="changePhoto()">Foto Selanjutnya 📸</button>
+            <button class="btn-next" onclick="alert('Terima kasih sudah melihat sampai akhir! I love you ❤️')" style="margin-top: 10px; background: #4a6fa5;">Selesai ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // Mengatur alur perpindahan halaman utama
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const targetScreen = document.getElementById(screenId);
+            if(targetScreen) {
+                targetScreen.classList.add('active');
+            }
+            
+            if(screenId === 'screen-game') {
+                startGame();
+            }
+            if(screenId === 'screen-wish') {
+                typeWriter();
+            }
+        }
+
+        // Fungsi Tombol Kejutan di halaman pertama
+        function goToGift() {
+            alert("met ultah ❤️");
+            nextScreen('screen-gift');
+        }
+
+        // Fungsi Buka Kado
+        function openGift() {
+            const gift = document.getElementById('screen-gift');
+            gift.classList.add('opened');
+            setTimeout(() => {
+                nextScreen('screen-pin');
+            }, 1000);
+        }
+
+        // Sistem PIN
+        let currentPin = "";
+        const correctPin = "250710"; 
+        
+        function pressKey(num) {
+            if(currentPin.length < 6) {
+                currentPin += num;
+                document.getElementById('pin-display').innerText = "*".repeat(currentPin.length) + "-".repeat(6 - currentPin.length);
+                
+                if(currentPin.length === 6) {
+                    if(currentPin === correctPin) {
+                        setTimeout(() => nextScreen('screen-game'), 500);
+                    } else {
+                        alert("PIN salah! Coba lagi ya ❤️");
+                        currentPin = "";
+                        document.getElementById('pin-display').innerText = "------";
+                    }
+                }
+            }
+        }
+
+        // Game Tangkap Hati
+        let score = 0;
+        function startGame() {
+            score = 0; // Reset score saat game dimulai
+            document.getElementById('score-val').innerText = score;
+            const gameArea = document.getElementById('game-area');
+            gameArea.innerHTML = "";
+            spawnHeart();
+        }
+
+        function spawnHeart() {
+            if (score >= 5) {
+                alert("You Win! You caught my heart again 🥺💖");
+                nextScreen('screen-wish');
+                return;
+            }
+            const gameArea = document.getElementById('game-area');
+            const heart = document.createElement('div');
+            heart.innerHTML = "💖";
+            heart.className = "moving-heart";
+            heart.style.left = Math.random() * 80 + 10 + "%";
+            heart.style.top = Math.random() * 80 + 10 + "%";
+            
+            heart.onclick = () => {
+                score++;
+                document.getElementById('score-val').innerText = score;
+                heart.remove();
+                spawnHeart();
+            };
+            
+            gameArea.appendChild(heart);
+        }
+
+        // Efek Teks Mengetik Otomatis
+        const textMessage = "haii... selamat ulang tahun yaa semoga kamu panjang umur, sehat selalu dan dilancarkan rezekinyaa 💖";
+        let textIndex = 0;
+        
+        function typeWriter() {
+            if (textIndex < textMessage.length) {
+                document.getElementById("wish-text").innerHTML += textMessage.charAt(textIndex);
+                textIndex++;
+                setTimeout(typeWriter, 50); 
+            }
+        }
+
+        // Galeri Foto (Tanpa Halaman Musik)
+        const photos = [
+            "/ultah/file_000000007968720b89de581ac38a401f.jpg", " /ultah/file_000000005418720bb065a67276ed02f1.jpg", 
+            "/ultah/file_000000004b9871f8b08958fae72bdbd3.jpg", "/ultah/file_00000000af8c720bab79ea5e008cdea6.jpg", 
+            "/ultah/file_0000000079f8720bb6273079f4598064.jpg", " /ultah/file_0000000079f8720bb6273079f4598064.jpg", 
+            "/ultah/file_0000000039e4720bac6d0239bd939cb7.jpg", "/ultah/file_00000000613471f887ef225950d114f1.jpg", 
+            "/ultah/file_000000009250720baa61325f2eca7090.jpg", "/ultah/file_000000004cc4720bbc964eacee63b2b9.jpg"
+           
+        ];
+        let photoIndex = 0;
+        function changePhoto() {
+            photoIndex = (photoIndex + 1) % photos.length;
+            document.getElementById('memory-img').src = photos[photoIndex];
+        }
+    </script>
+</body>
+</html>
